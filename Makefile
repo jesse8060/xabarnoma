@@ -1,4 +1,4 @@
-APP_NAME=xabarnoma
+APP_NAME=pingo
 MAIN_PATH=./cmd/server
 BINARY=./bin/$(APP_NAME)
 
