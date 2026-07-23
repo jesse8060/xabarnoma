@@ -1,4 +1,4 @@
-# xabarnoma
+# pingo
 
 WebSocket-based messaging server written in Go, backed by PostgreSQL and Redis.
 
@@ -16,7 +16,7 @@ Config is read from environment variables (a `.env` file in the project root is 
 
 ```
 PORT=8080
-DATABASE_URL=postgres://user:password@localhost:5432/xabarnoma
+DATABASE_URL=postgres://user:password@localhost:5432/pingo
 REDIS_URL=redis://localhost:6379
 JWT_SECRET=change-me
 WS_READ_BUFFER_SIZE=1024
@@ -40,7 +40,7 @@ Or build and run a binary:
 
 ```bash
 make build
-./bin/xabarnoma
+./bin/pingo
 ```
 
 ## Running with Docker

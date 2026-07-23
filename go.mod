@@ -1,4 +1,4 @@
-module xabarnoma
+module pingo
 
 go 1.26.5
 

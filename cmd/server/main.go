@@ -2,13 +2,13 @@ package main
 
 import (
 	"net/http"
-	"xabarnoma/internal/logger"
-	"xabarnoma/internal/middleware"
+	"pingo/internal/logger"
+	"pingo/internal/middleware"
 
-	"xabarnoma/internal/config"
-	"xabarnoma/internal/database"
-	"xabarnoma/internal/redis"
-	"xabarnoma/internal/websocket"
+	"pingo/internal/config"
+	"pingo/internal/database"
+	"pingo/internal/redis"
+	"pingo/internal/websocket"
 )
 
 func main() {

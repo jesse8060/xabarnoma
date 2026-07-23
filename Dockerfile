@@ -6,15 +6,15 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /app/bin/xabarnoma ./cmd/server
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /app/bin/pingo ./cmd/server
 
 FROM alpine:latest
 
 RUN apk add --no-cache ca-certificates
 
 WORKDIR /app
-COPY --from=builder /app/bin/xabarnoma .
+COPY --from=builder /app/bin/pingo .
 
 EXPOSE 8080
 
-ENTRYPOINT ["./xabarnoma"]
+ENTRYPOINT ["./pingo"]
