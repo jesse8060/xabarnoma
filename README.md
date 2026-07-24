@@ -5,7 +5,7 @@ WebSocket-based messaging server written in Go, backed by PostgreSQL and Redis.
 ## Stack
 
 - Go 1.26
-- [gorilla/websocket](https://github.com/gorilla/websocket) — WebSocket hub/client handling
+- [fiber/websocket](https://github.com/gorilla/websocket) — WebSocket hub/client handling
 - PostgreSQL (via [pgx](https://github.com/jackc/pgx))
 - Redis (via [go-redis](https://github.com/redis/go-redis))
 - [zerolog](https://github.com/rs/zerolog) — structured JSON logging (including per-request HTTP logs)
