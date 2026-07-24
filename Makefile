@@ -1,12 +1,30 @@
+-include .env
+export
+
 APP_NAME=pingo
 MAIN_PATH=./cmd/server
 BINARY=./bin/$(APP_NAME)
+MIGRATIONS_PATH=./migrations
 
-.PHONY: run build start test tidy clean docker-up docker-down logs
+.PHONY: run build start test tidy clean docker-up docker-down logs swagger migrate-up migrate-down migrate-new
 
 # Development
 run:
 	go run $(MAIN_PATH)
+
+# Regenerate Swagger docs (requires: go install github.com/swaggo/swag/cmd/swag@latest)
+swagger:
+	swag init -g $(MAIN_PATH)/main.go -o docs
+
+# Database migrations (requires: go install github.com/golang-migrate/migrate/v4/cmd/migrate@latest, built with -tags postgres)
+migrate-up:
+	migrate -path $(MIGRATIONS_PATH) -database "$(DATABASE_URL)" up
+
+migrate-down:
+	migrate -path $(MIGRATIONS_PATH) -database "$(DATABASE_URL)" down 1
+
+migrate-new:
+	migrate create -ext sql -dir $(MIGRATIONS_PATH) -seq $(name)
 
 # Build
 build:

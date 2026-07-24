@@ -1,39 +1,33 @@
 package websocket
 
 import (
-	"net/http"
-
-	"github.com/gorilla/websocket"
+	"github.com/gofiber/contrib/websocket"
+	"github.com/gofiber/fiber/v2"
 )
 
-var upgrader = websocket.Upgrader{
-	ReadBufferSize:  1024,
-	WriteBufferSize: 1024,
-
-	CheckOrigin: func(r *http.Request) bool {
-		return true
-	},
-}
-
-func HandleConnection(
-	hub *Hub,
-	w http.ResponseWriter,
-	r *http.Request,
-) {
-	conn, err := upgrader.Upgrade(w, r, nil)
-	if err != nil {
-		return
+// HandleConnection upgrades the request to a WebSocket connection and registers the client with the hub.
+//
+//	@Summary		WebSocket connection
+//	@Description	Upgrades to a WebSocket connection (requires a standard WebSocket handshake, not directly callable from Swagger UI).
+//	@Tags			websocket
+//	@Router			/ws [get]
+func HandleConnection(hub *Hub, readBufSize, writeBufSize int) fiber.Handler {
+	upgradeConfig := websocket.Config{
+		ReadBufferSize:  readBufSize,
+		WriteBufferSize: writeBufSize,
 	}
 
-	client := &Client{
-		ID:   "some-id",
-		Conn: conn,
-		Send: make(chan []byte, 256),
-		Hub:  hub,
-	}
+	return websocket.New(func(conn *websocket.Conn) {
+		client := &Client{
+			ID:   "some-id",
+			Conn: conn,
+			Send: make(chan []byte, 256),
+			Hub:  hub,
+		}
 
-	hub.Register <- client
+		hub.Register <- client
 
-	go client.readPump()
-	go client.writePump()
+		go client.writePump()
+		client.readPump()
+	}, upgradeConfig)
 }
