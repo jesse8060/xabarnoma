@@ -9,11 +9,18 @@ import (
 	"pingo/internal/database"
 	"pingo/internal/redis"
 	"pingo/internal/websocket"
+
+	docs "pingo/docs"
+
+	httpSwagger "github.com/swaggo/http-swagger"
 )
 
+// @title Pingo API
+// @version 1.0
+// @description Pingo backend service
+// @BasePath /api/v1
 func main() {
 	log := logger.New()
-
 	cfg := config.Load()
 
 	db, err := database.NewPostgres(cfg.DatabaseURL)
@@ -29,8 +36,10 @@ func main() {
 
 	go hub.Run()
 
+	docs.SwaggerInfo.BasePath = "/api/v1"
 	mux := http.NewServeMux()
 
+	mux.Handle("/swagger/", httpSwagger.WrapHandler)
 	mux.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
 		websocket.HandleConnection(hub, w, r)
 	})

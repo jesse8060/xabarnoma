@@ -56,6 +56,10 @@ check:
 	go vet ./...
 	go test ./...
 
+# docs
+swag:
+	swag init -g cmd/server/main.go --output docs
+
 # Build production binary
 build-prod:
 	mkdir -p bin
