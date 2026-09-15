@@ -24,7 +24,6 @@ import (
 // @BasePath /
 func main() {
 	log := logger.New()
-
 	cfg := config.Load()
 
 	db, err := database.NewPostgres(cfg.DatabaseURL)
